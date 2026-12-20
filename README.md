@@ -1,10 +1,10 @@
-# 🎨 Markdown Colorido com HTML e Equações LaTeX
+# 🎨 Markdown Colorido com HTML e LaTeX Colorido
 
 ---
 
 ## 📋 Sobre Este Projeto
 
-Este repositório demonstra como criar **README.md** visualmente rico no GitHub usando HTML inline suportado, equações matemáticas LaTeX/MathJax e formatação especial.
+Este repositório demonstra como criar **README.md** visualmente rico no GitHub usando HTML inline suportado, **LaTeX colorido** (palavras, rótulos e símbolos pintados com MathJax) e formatação especial.
 
 ---
 
@@ -81,34 +81,73 @@ Texto depois da quebra.
 
 ---
 
-## 📐 Equações LaTeX / MathJax
+## 🎨 LaTeX Colorido: Texto, Rótulos e Símbolos
 
-O GitHub suporta equações matemáticas usando delimitadores específicos:
+O GitHub renderiza LaTeX/MathJax em `$...$` (inline) e `$$...$$` (em bloco). Os comandos de cor permitem pintar **palavras, rótulos e símbolos** direto no README — o foco desta seção é **cor no texto**, e não uma coleção de equações.
 
-- **Inline**: `$E = mc^2$` — equação dentro do texto
-- **Display**: `$$ ... $$` — equação em bloco centralizado
+> 💡 **Dica:** dentro de `$...$`, use `\text{...}` para preservar espaços e letras normais. Sem `\text{}`, o LaTeX ignora os espaços e exibe as letras em itálico (como variáveis).
 
-> ⚠️ **Nota**: O suporte a LaTeX varia por plataforma. GitHub, GitLab e alguns editores suportam, mas outros podem não renderizar.
+> ⚠️ **Nota sobre cor:** o GitHub suporta apenas um **subconjunto** de LaTeX. Prefira `\color{...}{...}`; o comando `\textcolor{...}{...}` depende do renderer. Nunca use tags HTML com `style` para colorir: elas são removidas.
 
-### Fórmula Quadrática
+### Texto colorido inline
 
-$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+| Cor | Fonte | Resultado |
+|---|---|---|
+| Vermelho | `$\color{red}{\text{Texto vermelho}}$` | $\color{red}{\text{Texto vermelho}}$ |
+| Azul | `$\color{blue}{\text{Texto azul}}$` | $\color{blue}{\text{Texto azul}}$ |
+| Verde | `$\color{green}{\text{Texto verde}}$` | $\color{green}{\text{Texto verde}}$ |
+| Laranja | `$\color{orange}{\text{Alerta}}$` | $\color{orange}{\text{Alerta}}$ |
+| Roxo | `$\color{purple}{\text{Destaque}}$` | $\color{purple}{\text{Destaque}}$ |
+| Cinza | `$\color{gray}{\text{Observação}}$` | $\color{gray}{\text{Observação}}$ |
 
-### Identidade de Euler
+### Várias cores em uma única expressão
 
-$$e^{i\pi} + 1 = 0$$
+$\color{red}{\text{Vermelho}},\ \color{green}{\text{verde}}\ \text{e}\ \color{blue}{\text{azul}}$
 
-### Somatório
+$\color{orange}{\text{Atenção:}}\ \color{gray}{\text{revise o conteúdo antes de publicar.}}$
 
-$$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$$
+### Símbolos e rótulos coloridos
 
-### Integral Definida
+$\color{green}{\text{✔}}\ \color{orange}{\text{⚠}}\ \color{red}{\text{✘}}$
 
-$$\int_{a}^{b} f(x) \, dx = F(b) - F(a)$$
+*   $\color{red}{\text{[ERRO]}}$ — falha ao compilar
+*   $\color{orange}{\text{[AVISO]}}$ — estilo fora do padrão
+*   $\color{green}{\text{[OK]}}$ — teste aprovado
+*   $\color{blue}{\text{[INFO]}}$ — versão 1.0.0
 
-### Equação Inline no Texto
+### Fonte LaTeX
 
-A famosa equação $E = mc^2$ relaciona energia e massa.
+```latex
+% Cor simples em texto inline
+$\color{red}{\text{Texto vermelho}}$
+$\color{blue}{\text{Texto azul}}$
+$\color{green}{\text{Texto verde}}$
+
+% Várias cores em uma única expressão
+$\color{red}{\text{Vermelho}},\ \color{green}{\text{verde}}\ \text{e}\ \color{blue}{\text{azul}}$
+
+% Símbolos e rótulos coloridos
+$\color{green}{\text{✔}}\ \color{orange}{\text{⚠}}\ \color{red}{\text{✘}}$
+$\color{red}{\text{[ERRO]}}\ \color{green}{\text{[OK]}}$
+
+% Bloco exibido com \textcolor e cores em hexadecimal
+$$
+\textcolor{#1a7f37}{\text{Status: aprovado}}
+\qquad
+\textcolor{#cf222e}{\text{Status: reprovado}}
+$$
+
+% Nome de cor e cor hexadecimal
+$\color{#0969da}{\text{Azul do GitHub}}$
+```
+
+### ⚠️ Subconjunto suportado, sanitização e diferenças de plataforma
+
+*   O GitHub usa um **subconjunto** do LaTeX (via MathJax). Comandos de cor como `\color{...}` e `\textcolor{...}` funcionam, mas pacotes inteiros do LaTeX **não** são carregados.
+*   `\definecolor`, `\colorlet` e os recursos do pacote `xcolor` **não** funcionam. Use apenas nomes de cores padrão (`red`, `blue`, `green`, `orange`, `purple`, `gray`, `yellow`, ...) ou hexadecimal (`#0969da`).
+*   HTML dentro de `$...$` é ignorado: não use spans com `style` para pintar texto. Prefira `\textcolor{...}{...}` ou `\color{...}{...}`.
+*   Caracteres especiais do LaTeX dentro de `\text{...}` podem precisar de escape ou podem quebrar a renderização.
+*   **Diferenças de plataforma:** github.com e o app móvel usam o mesmo renderizador, mas extensões de IDE, exportações para PDF e outros viewers podem ignorar a cor ou o próprio LaTeX.
 
 ---
 
@@ -131,19 +170,13 @@ Texto com destaque.
 
 Pressione Ctrl+S para salvar.
 
-## Equações
+## LaTeX Colorido
 
-Inline: $E = mc^2$
+Inline: $\color{red}{\text{Texto vermelho}}$
 
-Display:
+Várias cores na mesma expressão:
 
-$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
-
-$$e^{i\pi} + 1 = 0$$
-
-$$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$$
-
-$$\int_{a}^{b} f(x) \, dx = F(b) - F(a)$$
+$\color{red}{\text{Vermelho}}$, $\color{green}{\text{Verde}}$ e $\color{blue}{\text{Azul}}$
 ```
 
 ---
